@@ -19,13 +19,13 @@ An Alfred workflow for finding local Unity projects and opening them in Unity Ed
 
 ## Installation
 
-1. Download the latest `.alfredworkflow` file from [Releases](https://github.com/kirillrybin/unity-launch/releases/latest).
+1. Download the latest `.alfredworkflow` file from [Releases](https://github.com/kirillrybin/alfred-unity-launch/releases/latest).
 2. Double-click the downloaded file to import it into Alfred.
 
 Or use GitHub CLI:
 
 ```bash
-gh release download --repo kirillrybin/unity-launch --pattern '*.alfredworkflow'
+gh release download --repo kirillrybin/alfred-unity-launch --pattern '*.alfredworkflow'
 open Unity-Launch-*.alfredworkflow
 ```
 
