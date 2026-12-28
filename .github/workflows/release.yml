@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify workflow
+        run: |
+          set -euo pipefail
+          python3 -c 'import plistlib; doc = plistlib.load(open("info.plist", "rb")); assert doc.get("name") == "Unity Launch" and doc.get("version"); print("Workflow version:", doc["version"])'
+          python3 -m py_compile unity_common.py projects.py open_unity.py open_rider.py open_terminal.py terminals.py
+          python3 -c 'import json, subprocess, sys; data = json.loads(subprocess.check_output([sys.executable, "projects.py"])); assert isinstance(data.get("items"), list) and data["items"]; print("Project list items:", len(data["items"]))'
+
+      - name: Build workflow package
+        run: ./scripts/package.sh "${GITHUB_REF_NAME}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" dist/*.alfredworkflow \
+            --title "Unity Launch ${GITHUB_REF_NAME#v}" \
+            --generate-notes
